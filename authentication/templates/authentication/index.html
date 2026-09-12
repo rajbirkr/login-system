@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+</head>
+<body>
+
+    <h1>Welcome to the Authentication Page</h1>
+
+    <button type="submit"><a href="{% url 'signup' %}">Signup</a></button>
+
+    {% comment %} <button type="submit"><a href="{% url 'signin' %}">Signin</a></button> {% endcomment %}
+    <button type="submit"><a href="/signin">Signin</a></button> 
+     {% comment %} another way to do it {% endcomment %}
+
+    
+
+
+</body>
+</html>
