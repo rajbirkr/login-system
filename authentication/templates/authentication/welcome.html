@@ -6,6 +6,13 @@
     <title>Home</title>
 </head>
 <body>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
     <h1>Welcome {{ name }}</h1>
     <button type="submit"><a href="{% url 'signout' %}">Signout</a></button>
 </body>
