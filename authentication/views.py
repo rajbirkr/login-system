@@ -4,8 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.mail import send_mail
 from django.shortcuts import render ,redirect
 from django.http import HttpResponse
+from django.conf import settings
 
-from login_system.login_system import settings
 from .froms import signup_form , signin_form
 # Create your views here.
 from .models import user_info # need to add this import to access the user_info model
