@@ -45,6 +45,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'authentication',
+    'rest_framework'
+    'rest_framework.authtoken'
+    'authentication'
 ]
 
 MIDDLEWARE = [
@@ -129,3 +132,22 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 LOGIN_URL = '/signin/'
+
+# from django.core.mail import send_mail
+
+# send_mail(
+#     "Test Email",
+#     "Hello from Django",
+#     "YOUR_GMAIL@gmail.com",
+#     ["YOUR_OTHER_EMAIL@gmail.com"],
+#     fail_silently=False,
+# )
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
