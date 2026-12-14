@@ -104,3 +104,25 @@ def signout(request):
     logout(request)  # Log out the user
     return redirect('home')  # Redirect to home page after signout
     # return HttpResponse("<h1>Welcome to the Signout Page</h1>")
+
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from .serializer import Userserializer
+from rest_framework.authtoken.models import Token
+from rest_framework.permissions import AllowAny
+from .models import user_info
+class RegisterAPI(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self,request):
+
+        serializer = Userserializer(data=request.data)
+        if serializer.is_valid():
+            user = serializer.save()
+            # token, _ = Token.objects.get_or_create(user=user)
+            # return Response({'user':serializer.data,'token':token.key},status=status.HTTP_201_CREATED)
+            return Response({'user':serializer.data},status=status.HTTP_201_CREATED)
+
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
